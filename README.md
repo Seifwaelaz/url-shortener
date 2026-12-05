@@ -6,7 +6,7 @@ A link shortener built to show **caching, Redis data structures and real-time
 systems** in a TypeScript stack: **Fastify 5**, **PostgreSQL**, **Redis**, and a
 **React 19** SPA, deployed on **Vercel**.
 
-**Live demo:** https://YOUR-APP.vercel.app · **Admin:** https://YOUR-APP.vercel.app/admin
+**Live demo:** https://url-shortener-omega-indol.vercel.app · **Admin:** https://url-shortener-omega-indol.vercel.app/admin
 
 |          Guest page           |           Admin dashboard (live)           |
 | :---------------------------: | :----------------------------------------: |
