@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+.pglite
+.env*
+!.env.example
+.vercel
+*.tsbuildinfo
+bench/results.json
+public/assets

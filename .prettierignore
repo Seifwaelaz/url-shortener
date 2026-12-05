@@ -1,0 +1,7 @@
+dist
+coverage
+node_modules
+drizzle/meta
+package-lock.json
+.pglite
+public

@@ -1,0 +1,21 @@
+name: Flush analytics
+
+# Vercel's Hobby plan runs cron jobs at most once a day, so this schedule moves
+# buffered click counters from Redis into Postgres more often. Stats are exact
+# either way (they merge Redis and Postgres); flushing just bounds Redis memory.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  flush:
+    runs-on: ubuntu-latest
+    if: vars.PRODUCTION_URL != ''
+    steps:
+      - run: >-
+          curl --fail --silent --show-error --retry 3 --retry-all-errors
+          -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
+          "${{ vars.PRODUCTION_URL }}/api/cron/flush"

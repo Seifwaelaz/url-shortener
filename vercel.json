@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build:web",
+  "git": { "deploymentEnabled": false },
+  "crons": [{ "path": "/api/cron/flush", "schedule": "0 3 * * *" }]
+}
