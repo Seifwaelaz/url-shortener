@@ -1,6 +1,6 @@
 # Shortly: URL shortener with Redis caching and a real-time admin dashboard
 
-[![CI](https://github.com/OWNER/url-shortener/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/url-shortener/actions/workflows/ci.yml)
+[![CI](https://github.com/Seifwaelaz/url-shortener/actions/workflows/ci.yml/badge.svg)](https://github.com/Seifwaelaz/url-shortener/actions/workflows/ci.yml)
 
 A link shortener built to show **caching, Redis data structures and real-time
 systems** in a TypeScript stack: **Fastify 5**, **PostgreSQL**, **Redis**, and a
