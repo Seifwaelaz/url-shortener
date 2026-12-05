@@ -16,6 +16,6 @@
     "resolveJsonModule": true,
     "noEmit": true
   },
-  "include": ["src", "tests", "scripts", "bench", "*.ts"],
+  "include": ["src", "api", "tests", "scripts", "bench", "*.ts"],
   "exclude": ["web", "node_modules", "dist", "public"]
 }

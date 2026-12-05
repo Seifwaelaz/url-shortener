@@ -1,21 +1,9 @@
-/**
- * Entrypoint. Vercel detects `src/server.ts` and runs this Fastify app as a function;
- * locally it's a normal long-running server.
- */
-import { buildApp } from "./build-app.js";
+/** Local entrypoint: a normal long-running server. (On Vercel, api/index.ts is used.) */
+import { createProductionApp } from "./bootstrap.js";
 import { loadConfig } from "./config.js";
-import { createDatabase } from "./db/client.js";
-import { createRedis } from "./redis.js";
 
 const config = loadConfig();
-const { db, close: closeDb } = await createDatabase(config.DATABASE_URL);
-const redis = await createRedis(config.REDIS_URL, { keyPrefix: config.REDIS_KEY_PREFIX });
-
-const app = buildApp({ config, db, redis });
-
-app.addHook("onClose", async () => {
-  await Promise.allSettled([closeDb(), redis.quit()]);
-});
+const app = await createProductionApp();
 
 // Graceful shutdown: stop accepting requests, finish in-flight + background work.
 for (const signal of ["SIGINT", "SIGTERM"] as const) {

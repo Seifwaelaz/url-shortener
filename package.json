@@ -6,7 +6,7 @@
   "type": "module",
   "license": "MIT",
   "engines": {
-    "node": ">=22"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "concurrently -k -n web,api -c magenta,cyan \"vite build --watch --mode development\" \"tsx watch --env-file-if-exists=.env src/server.ts\"",

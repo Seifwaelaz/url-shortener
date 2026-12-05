@@ -1,6 +1,5 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
-import fastifyStatic from "@fastify/static";
 import type { FastifyPluginAsync, FastifyReply } from "fastify";
 
 /**
@@ -41,8 +40,11 @@ export const spaRoutes: FastifyPluginAsync = async (app) => {
 </html>`;
 
   // Locally (and anywhere that isn't Vercel's CDN) serve the built assets ourselves.
+  // Loaded lazily and never on Vercel: there the CDN serves public/**, and the
+  // plugin's ESM-only dependency can't be require()d by Vercel's function loader.
   const assetsDir = path.join(process.cwd(), "public", "assets");
-  if (existsSync(assetsDir)) {
+  if (!process.env.VERCEL && existsSync(assetsDir)) {
+    const { default: fastifyStatic } = await import("@fastify/static");
     await app.register(fastifyStatic, {
       root: assetsDir,
       prefix: "/assets/",
